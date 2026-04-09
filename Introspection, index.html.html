@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INTROSPECTION RADIO</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: black;
+    color: white;
+    text-align: center;
+}
+
+/* LOGO */
+.logo {
+    margin-top: 40px;
+}
+
+.logo img {
+    width: 220px;
+    animation: fadeIn 2s ease-in-out;
+}
+
+/* TITRE */
+h1 {
+    font-size: 40px;
+    color: gold;
+    letter-spacing: 3px;
+}
+
+/* PLAYER */
+.player button {
+    background: gold;
+    border: none;
+    padding: 15px 40px;
+    font-size: 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.player button:hover {
+    transform: scale(1.1);
+    background: #ffd700;
+}
+
+/* TEXTE DÉFILANT */
+.marquee {
+    margin-top: 50px;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.marquee p {
+    display: inline-block;
+    padding-left: 100%;
+    animation: scrollText 20s linear infinite;
+    font-size: 20px;
+    color: #ccc;
+}
+
+/* ANIMATION TEXTE */
+@keyframes scrollText {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+}
+
+/* ANIMATION LOGO */
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+/* AUDIO BARS */
+.equalizer {
+    display: flex;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.bar {
+    width: 5px;
+    height: 20px;
+    background: gold;
+    margin: 3px;
+    animation: bounce 1s infinite ease-in-out;
+}
+
+.bar:nth-child(2) { animation-delay: 0.2s; }
+.bar:nth-child(3) { animation-delay: 0.4s; }
+.bar:nth-child(4) { animation-delay: 0.6s; }
+.bar:nth-child(5) { animation-delay: 0.8s; }
+
+@keyframes bounce {
+    0%, 100% { height: 20px; }
+    50% { height: 40px; }
+}
+
+/* CONTACT BUTTONS */
+.contact {
+    margin-top: 40px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.btn {
+    text-decoration: none;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.btn.whatsapp {
+    background-color: #25D366;
+}
+
+.btn.whatsapp:hover {
+    background-color: #1ebe57;
+}
+
+.btn.email {
+    background-color: #0072c6;
+}
+
+.btn.email:hover {
+    background-color: #005fa3;
+}
+
+/* PODCASTS */
+.podcasts {
+    margin-top: 50px;
+}
+
+.podcasts h2 {
+    color: gold;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.podcasts select {
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 10px;
+    margin-right: 10px;
+    border: none;
+}
+
+.podcasts button {
+    background: gold;
+    border: none;
+    padding: 10px 25px;
+    font-size: 16px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.podcasts button:hover {
+    transform: scale(1.05);
+    background: #ffd700;
+}
+
+/* FOOTER */
+footer {
+    margin-top: 60px;
+    font-size: 14px;
+    color: #777;
+}
+</style>
+</head>
+
+<body>
+
+<div class="logo">
+    <img src="logo.png" alt="INTROSPECTION">
+</div>
+
+<h1>INTROSPECTION</h1>
+
+<div class="player">
+    <audio id="radio" src="https://stream.zeno.fm/7axepuatxc9uv"></audio>
+    <button onclick="toggleRadio()">▶ Écouter</button>
+</div>
+
+<!-- Equalizer -->
+<div class="equalizer">
+    <div class="bar"></div>
+    <div class="bar"></div>
+    <div class="bar"></div>
+    <div class="bar"></div>
+    <div class="bar"></div>
+</div>
+
+<!-- CONTACT -->
+<div class="contact">
+    <a href="https://wa.me/23737061921" target="_blank" class="btn whatsapp">WhatsApp</a>
+    <a href="mailto:radiotresor@gmail.com" class="btn email">Email</a>
+</div>
+
+<!-- PODCASTS -->
+<div class="podcasts">
+    <h2>Nos Podcasts</h2>
+    <select id="podcastSelect">
+        <option value="">-- Sélectionne un podcast --</option>
+        <option value="https://podcast1.example.com/audio.mp3">Podcast 1</option>
+        <option value="https://podcast2.example.com/audio.mp3">Podcast 2</option>
+        <option value="https://podcast3.example.com/audio.mp3">Podcast 3</option>
+        <option value="https://podcast4.example.com/audio.mp3">Podcast 4</option>
+        <option value="https://podcast5.example.com/audio.mp3">Podcast 5</option>
+    </select>
+    <button onclick="playPodcast()">▶ Écouter le podcast</button>
+</div>
+
+<!-- TEXTE DÉFILANT -->
+<div class="marquee">
+<p>
+Parfois les réponses que tu cherches à l’extérieur vivent déjà en toi... |
+Prends un moment pour écouter ton silence... |
+Ta douleur peut devenir ta force... |
+Chaque pensée est une porte vers ta vérité... |
+INTROSPECTION, la radio qui parle à ton âme...
+</p>
+</div>
+
+<footer>
+© 2026 INTROSPECTION RADIO
+</footer>
+
+<script>
+let isPlaying = false;
+const audio = document.getElementById("radio");
+
+function toggleRadio() {
+    if (isPlaying) {
+        audio.pause();
+    } else {
+        audio.play();
+    }
+    isPlaying = !isPlaying;
+}
+
+// Podcast Player
+function playPodcast() {
+    const select = document.getElementById("podcastSelect");
+    const url = select.value;
+    if(url){
+        audio.src = url;
+        audio.play();
+        isPlaying = true;
+    } else {
+        alert("Veuillez sélectionner un podcast.");
+    }
+}
+</script>
+
+</body>
+</html>
